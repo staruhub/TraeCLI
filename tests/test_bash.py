@@ -9,8 +9,8 @@ from inline_snapshot import snapshot
 from kosong.tooling import ToolError, ToolOk
 
 from kaos.path import KaosPath
-from kimi_cli.tools.shell import Params, Shell
-from kimi_cli.tools.utils import DEFAULT_MAX_CHARS
+from trae_cli.tools.shell import Params, Shell
+from trae_cli.tools.utils import DEFAULT_MAX_CHARS
 
 pytestmark = pytest.mark.skipif(
     platform.system() == "Windows", reason="Shell tool tests are disabled on Windows."
@@ -216,7 +216,7 @@ async def test_timeout_parameter_validation_bounds(shell_tool: Shell):
         Params(command="echo test", timeout=-1)
 
     # Test timeout > MAX_TIMEOUT (should fail validation)
-    from kimi_cli.tools.shell import MAX_TIMEOUT
+    from trae_cli.tools.shell import MAX_TIMEOUT
 
     with pytest.raises(ValueError, match="timeout"):
         Params(command="echo test", timeout=MAX_TIMEOUT + 1)

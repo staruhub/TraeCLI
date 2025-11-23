@@ -13,7 +13,7 @@ from aiohttp import web
 from inline_snapshot import snapshot
 from kosong.tooling import ToolError, ToolOk, ToolReturnType
 
-from kimi_cli.tools.web.fetch import FetchURL, Params
+from trae_cli.tools.web.fetch import FetchURL, Params
 
 
 class MockServerFactory(Protocol):

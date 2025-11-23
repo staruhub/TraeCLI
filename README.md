@@ -1,17 +1,17 @@
-# Kimi CLI
+# Trae CLI
 
-[![Commit Activity](https://img.shields.io/github/commit-activity/w/MoonshotAI/kimi-cli)](https://github.com/MoonshotAI/kimi-cli/graphs/commit-activity)
-[![Checks](https://img.shields.io/github/check-runs/MoonshotAI/kimi-cli/main)](https://github.com/MoonshotAI/kimi-cli/actions)
-[![Version](https://img.shields.io/pypi/v/kimi-cli)](https://pypi.org/project/kimi-cli/)
-[![Downloads](https://img.shields.io/pypi/dw/kimi-cli)](https://pypistats.org/packages/kimi-cli)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MoonshotAI/kimi-cli)
+[![Commit Activity](https://img.shields.io/github/commit-activity/w/MoonshotAI/trae-cli)](https://github.com/MoonshotAI/trae-cli/graphs/commit-activity)
+[![Checks](https://img.shields.io/github/check-runs/MoonshotAI/trae-cli/main)](https://github.com/MoonshotAI/trae-cli/actions)
+[![Version](https://img.shields.io/pypi/v/trae-cli)](https://pypi.org/project/trae-cli/)
+[![Downloads](https://img.shields.io/pypi/dw/trae-cli)](https://pypistats.org/packages/trae-cli)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MoonshotAI/trae-cli)
 
-[中文](https://www.kimi.com/coding/docs/kimi-cli.html)
+[中文](https://www.kimi.com/coding/docs/trae-cli.html)
 
-Kimi CLI is a new CLI agent that can help you with your software development tasks and terminal operations.
+Trae CLI is a new CLI agent that can help you with your software development tasks and terminal operations.
 
 > [!IMPORTANT]
-> Kimi CLI is currently in technical preview.
+> Trae CLI is currently in technical preview.
 
 ## Key features
 
@@ -25,77 +25,77 @@ Kimi CLI is a new CLI agent that can help you with your software development tas
 
 ## Installation
 
-Kimi CLI is published as a Python package on PyPI. We highly recommend installing it with [uv](https://docs.astral.sh/uv/). If you have not installed uv yet, please follow the instructions [here](https://docs.astral.sh/uv/getting-started/installation/) to install it first.
+Trae CLI is published as a Python package on PyPI. We highly recommend installing it with [uv](https://docs.astral.sh/uv/). If you have not installed uv yet, please follow the instructions [here](https://docs.astral.sh/uv/getting-started/installation/) to install it first.
 
-Once uv is installed, you can install Kimi CLI with:
+Once uv is installed, you can install Trae CLI with:
 
 ```sh
-uv tool install --python 3.13 kimi-cli
+uv tool install --python 3.13 trae-cli
 ```
 
-Run `kimi --help` to check if Kimi CLI is installed successfully.
+Run `trae --help` to check if Trae CLI is installed successfully.
 
 > [!IMPORTANT]
-> Due to the security checks on macOS, the first time you run `kimi` command may take 10 seconds or more depending on your system environment.
+> Due to the security checks on macOS, the first time you run `trae` command may take 10 seconds or more depending on your system environment.
 
 ## Upgrading
 
-Upgrade Kimi CLI to the latest version with:
+Upgrade Trae CLI to the latest version with:
 
 ```sh
-uv tool upgrade kimi-cli --no-cache
+uv tool upgrade trae-cli --no-cache
 ```
 
 ## Usage
 
-Run `kimi` command in the directory you want to work on, then send `/setup` to setup Kimi CLI:
+Run `trae` command in the directory you want to work on, then send `/setup` to setup Trae CLI:
 
 ![](./docs/images/setup.png)
 
-After setup, Kimi CLI will be ready to use. You can send `/help` to get more information.
+After setup, Trae CLI will be ready to use. You can send `/help` to get more information.
 
 ## Features
 
 ### Shell mode
 
-Kimi CLI is not only a coding agent, but also a shell. You can switch the mode by pressing `Ctrl-X`. In shell mode, you can directly run shell commands without leaving Kimi CLI.
+Trae CLI is not only a coding agent, but also a shell. You can switch the mode by pressing `Ctrl-X`. In shell mode, you can directly run shell commands without leaving Trae CLI.
 
 > [!NOTE]
 > Built-in shell commands like `cd` are not supported yet.
 
 ### Zsh integration
 
-You can use Kimi CLI together with Zsh, to empower your shell experience with AI agent capabilities.
+You can use Trae CLI together with Zsh, to empower your shell experience with AI agent capabilities.
 
-Install the [zsh-kimi-cli](https://github.com/MoonshotAI/zsh-kimi-cli) plugin via:
+Install the [zsh-trae-cli](https://github.com/MoonshotAI/zsh-trae-cli) plugin via:
 
 ```sh
-git clone https://github.com/MoonshotAI/zsh-kimi-cli.git \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/kimi-cli
+git clone https://github.com/MoonshotAI/zsh-trae-cli.git \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/trae-cli
 ```
 
 > [!NOTE]
 > If you are using a plugin manager other than Oh My Zsh, you may need to refer to the plugin's README for installation instructions.
 
-Then add `kimi-cli` to your Zsh plugin list in `~/.zshrc`:
+Then add `trae-cli` to your Zsh plugin list in `~/.zshrc`:
 
 ```sh
-plugins=(... kimi-cli)
+plugins=(... trae-cli)
 ```
 
 After restarting Zsh, you can switch to agent mode by pressing `Ctrl-X`.
 
 ### ACP support
 
-Kimi CLI supports [Agent Client Protocol] out of the box. You can use it together with any ACP-compatible editor or IDE.
+Trae CLI supports [Agent Client Protocol] out of the box. You can use it together with any ACP-compatible editor or IDE.
 
-For example, to use Kimi CLI with [Zed](https://zed.dev/), add the following configuration to your `~/.config/zed/settings.json`:
+For example, to use Trae CLI with [Zed](https://zed.dev/), add the following configuration to your `~/.config/zed/settings.json`:
 
 ```json
 {
   "agent_servers": {
-    "Kimi CLI": {
-      "command": "kimi",
+    "Trae CLI": {
+      "command": "trae",
       "args": ["--acp"],
       "env": {}
     }
@@ -103,11 +103,11 @@ For example, to use Kimi CLI with [Zed](https://zed.dev/), add the following con
 }
 ```
 
-Then you can create Kimi CLI threads in Zed's agent panel.
+Then you can create Trae CLI threads in Zed's agent panel.
 
 ### Using MCP tools
 
-Kimi CLI supports the well-established MCP config convention. For example:
+Trae CLI supports the well-established MCP config convention. For example:
 
 ```json
 {
@@ -126,29 +126,29 @@ Kimi CLI supports the well-established MCP config convention. For example:
 }
 ```
 
-Run `kimi` with `--mcp-config-file` option to connect to the specified MCP servers:
+Run `trae` with `--mcp-config-file` option to connect to the specified MCP servers:
 
 ```sh
-kimi --mcp-config-file /path/to/mcp.json
+trae --mcp-config-file /path/to/mcp.json
 ```
 
 ## Development
 
-To develop Kimi CLI, run:
+To develop Trae CLI, run:
 
 ```sh
-git clone https://github.com/MoonshotAI/kimi-cli.git
-cd kimi-cli
+git clone https://github.com/MoonshotAI/trae-cli.git
+cd trae-cli
 
 make prepare  # prepare the development environment
 ```
 
-Then you can start working on Kimi CLI.
+Then you can start working on Trae CLI.
 
 Refer to the following commands after you make changes:
 
 ```sh
-uv run kimi  # run Kimi CLI
+uv run trae  # run Trae CLI
 
 make format  # format code
 make check  # run linting and type checking
@@ -158,4 +158,4 @@ make help  # show all make targets
 
 ## Contributing
 
-We welcome contributions to Kimi CLI! Please refer to [CONTRIBUTING.md](./CONTRIBUTING.md) for more information.
+We welcome contributions to Trae CLI! Please refer to [CONTRIBUTING.md](./CONTRIBUTING.md) for more information.

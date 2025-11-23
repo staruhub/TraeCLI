@@ -11,6 +11,48 @@ Only write entries that are worth mentioning to users.
 
 ## [Unreleased]
 
+### BREAKING CHANGES
+
+- **API Configuration**: Provider type changed from `"kimi"` to `"trae"`
+  - Existing configurations with `type: "kimi"` will need to be updated
+  - API base URL changed to `https://ark.cn-beijing.volces.com/api/coding`
+  - Run `/setup` to update your configuration automatically
+
+- **Authentication**: Migrated from API Key to Seed-based authentication
+  - New authentication method using `seed` field instead of `api_key`
+  - `TRAE_SEED` environment variable for Seed authentication
+  - `api_key` and `TRAE_API_KEY` are deprecated but still supported for backwards compatibility
+  - Users will see deprecation warnings when using API Key authentication
+  - Please migrate to Seed authentication by running `/setup`
+
+### Features
+
+- Auth: Add Seed-based authentication support
+  - New `seed` field in `LLMProvider` configuration
+  - `get_auth_token()` method prioritizes Seed over API Key
+  - Automatic validation ensures at least one auth method is provided
+- Env: Add `TRAE_SEED` environment variable support
+  - Priority: `TRAE_SEED` > `TRAE_API_KEY`
+  - Deprecation warnings for `TRAE_API_KEY` usage
+- Setup: Update setup wizard for Seed authentication
+  - New platform: "Trae" with updated API endpoint
+  - Prompt changed from "Enter your API key" to "Enter your Seed key"
+- UI: Display Seed/API Key status in welcome screen
+  - Shows which authentication method is active
+  - Deprecation warning for API Key usage
+
+### Documentation
+
+- Update MIGRATION.md with Seed authentication migration guide
+- Add instructions on how to obtain Seed key
+- Document breaking changes and migration path
+- Add troubleshooting section for authentication issues
+
+### Other Changes
+
+- Shell: Add `/openspec` meta command to execute OpenSpec CLI commands directly from shell mode
+- UI: Update welcome screen logo to display "TRAE" text in ASCII art
+- UI: Update welcome screen with Trae brand identity (green theme and new logo)
 - Core: Fix field inheritance of agent spec files when using `extend`
 - Core: Support using MCP tools in subagents
 - Tool: Add `CreateSubagent` tool to create subagents dynamically (not enabled in default agent)
@@ -42,7 +84,7 @@ Only write entries that are worth mentioning to users.
 
 - Lib: Move `WireMessage` from `kimi_cli.wire.message` to `kimi_cli.wire`
 - Print: Fix `stream-json` output format missing the last assistant message
-- UI: Add warning when API key is overridden by `KIMI_API_KEY` environment variable
+- UI: Add warning when API key is overridden by `TRAE_API_KEY` environment variable
 - UI: Make a bell sound when there's an approval request
 - Core: Fix context compaction and clearing on Windows
 
@@ -121,7 +163,7 @@ Only write entries that are worth mentioning to users.
 
 ### Added
 
-- Allow `KIMI_MODEL_CAPABILITIES` environment variable to override model capabilities
+- Allow `TRAE_MODEL_CAPABILITIES` environment variable to override model capabilities
 - Add `--no-markdown` option to disable markdown rendering
 - Support `openai_responses` LLM provider type
 
@@ -327,7 +369,7 @@ Only write entries that are worth mentioning to users.
 ### Changed
 
 - Rename package name `ensoul` to `kimi-cli`
-- Rename `ENSOUL_*` builtin system prompt arguments to `KIMI_*`
+- Rename `ENSOUL_*` builtin system prompt arguments to `TRAE_*`
 - Further decouple `App` with `Soul`
 - Split `Soul` protocol and `KimiSoul` implementation for better modularity
 

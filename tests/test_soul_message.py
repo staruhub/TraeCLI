@@ -3,8 +3,8 @@ from __future__ import annotations
 from kosong.message import ImageURLPart, Message, TextPart
 from kosong.tooling import ToolError, ToolOk, ToolResult
 
-from kimi_cli.llm import ModelCapability
-from kimi_cli.soul.message import (
+from trae_cli.llm import ModelCapability
+from trae_cli.soul.message import (
     check_message,
     system,
     tool_ok_to_message_content,

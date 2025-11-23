@@ -7,9 +7,9 @@ import pytest
 from inline_snapshot import snapshot
 from kosong.tooling import Tool
 
-from kimi_cli.agentspec import DEFAULT_AGENT_FILE
-from kimi_cli.soul.agent import load_agent
-from kimi_cli.soul.agent import Runtime
+from trae_cli.agentspec import DEFAULT_AGENT_FILE
+from trae_cli.soul.agent import load_agent
+from trae_cli.soul.agent import Runtime
 
 
 @pytest.mark.asyncio
@@ -17,7 +17,7 @@ from kimi_cli.soul.agent import Runtime
 async def test_default_agent(runtime: Runtime):
     agent = await load_agent(DEFAULT_AGENT_FILE, runtime, mcp_configs=[])
     assert agent.system_prompt.replace(
-        f"{runtime.builtin_args.KIMI_WORK_DIR}", "/path/to/work/dir"
+        f"{runtime.builtin_args.TRAE_WORK_DIR}", "/path/to/work/dir"
     ) == snapshot(
         """\
 You are Kimi CLI. You are an interactive CLI agent specializing in software engineering tasks. Your primary goal is to help users safely and efficiently, adhering strictly to the following instructions and utilizing your available tools.
@@ -548,7 +548,7 @@ Replace specific strings within a specified file.
             name,
             runtime.labor_market.fixed_subagent_descs[name],
             agent.system_prompt.replace(
-                f"{runtime.builtin_args.KIMI_WORK_DIR}", "/path/to/work/dir"
+                f"{runtime.builtin_args.TRAE_WORK_DIR}", "/path/to/work/dir"
             ),
             [tool.name for tool in agent.toolset.tools],
         )

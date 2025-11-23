@@ -1,0 +1,24 @@
+version: 1
+agent:
+  name: ""
+  system_prompt_path: ./system.md
+  system_prompt_args:
+    ROLE_ADDITIONAL: ""
+  tools:
+    - "trae_cli.tools.multiagent:Task"
+    # - "trae_cli.tools.multiagent:CreateSubagent"
+    # - "trae_cli.tools.dmail:SendDMail"
+    # - "trae_cli.tools.think:Think"
+    - "trae_cli.tools.todo:SetTodoList"
+    - "trae_cli.tools.shell:Shell"
+    - "trae_cli.tools.file:ReadFile"
+    - "trae_cli.tools.file:Glob"
+    - "trae_cli.tools.file:Grep"
+    - "trae_cli.tools.file:WriteFile"
+    - "trae_cli.tools.file:StrReplaceFile"
+    - "trae_cli.tools.web:SearchWeb"
+    - "trae_cli.tools.web:FetchURL"
+  subagents:
+    coder:
+      path: ./sub.yaml
+      description: "Good at general software engineering tasks."

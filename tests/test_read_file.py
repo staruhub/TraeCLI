@@ -7,7 +7,7 @@ from inline_snapshot import snapshot
 from kosong.tooling import ToolError, ToolOk
 
 from kaos.path import KaosPath
-from kimi_cli.tools.file.read import MAX_BYTES, MAX_LINE_LENGTH, MAX_LINES, Params, ReadFile
+from trae_cli.tools.file.read import MAX_BYTES, MAX_LINE_LENGTH, MAX_LINES, Params, ReadFile
 
 
 @pytest.fixture

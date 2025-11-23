@@ -1,0 +1,16 @@
+0 verbose cli /opt/homebrew/Cellar/node/25.1.0_1/bin/node /opt/homebrew/bin/npm
+1 info using npm@11.6.2
+2 info using node@v25.1.0
+3 silly config load:file:/opt/homebrew/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/pongpong/.npmrc
+5 silly config load:file:/opt/homebrew/etc/npmrc
+6 verbose title npm config get prefix
+7 verbose argv "--global" "config" "get" "prefix"
+8 verbose logfile logs-max:10 dir:/Users/pongpong/Documents/Macmini/Playground/Autotest/trae-cli/npm-cache/_logs/2025-11-21T16_06_35_583Z-
+9 verbose logfile /Users/pongpong/Documents/Macmini/Playground/Autotest/trae-cli/npm-cache/_logs/2025-11-21T16_06_35_583Z-debug-0.log
+10 verbose cwd /Users/pongpong/Documents/Macmini/Playground/Autotest/trae-cli
+11 verbose os Darwin 25.2.0
+12 verbose node v25.1.0
+13 verbose npm  v11.6.2
+14 verbose exit 0
+15 info ok

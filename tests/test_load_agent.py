@@ -9,18 +9,18 @@ from typing import Any
 
 import pytest
 
-from kimi_cli.config import Config
-from kimi_cli.session import Session
-from kimi_cli.soul.agent import (
+from trae_cli.config import Config
+from trae_cli.session import Session
+from trae_cli.soul.agent import (
     BuiltinSystemPromptArgs,
     Runtime,
     _load_system_prompt,
     _load_tools,
     load_agent,
 )
-from kimi_cli.soul.approval import Approval
-from kimi_cli.soul.denwarenji import DenwaRenji
-from kimi_cli.soul.toolset import KimiToolset
+from trae_cli.soul.approval import Approval
+from trae_cli.soul.denwarenji import DenwaRenji
+from trae_cli.soul.toolset import KimiToolset
 
 
 def test_load_system_prompt(system_prompt_file: Path, builtin_args: BuiltinSystemPromptArgs):
@@ -29,7 +29,7 @@ def test_load_system_prompt(system_prompt_file: Path, builtin_args: BuiltinSyste
 
     assert "Test system prompt with " in prompt
     assert "1970-01-01" in prompt  # Should contain the actual timestamp
-    assert builtin_args.KIMI_NOW in prompt
+    assert builtin_args.TRAE_NOW in prompt
     assert "test_value" in prompt
 
 
@@ -112,6 +112,6 @@ def system_prompt_file() -> Generator[Path, Any, Any]:
         tmpdir = Path(tmpdir)
 
         system_md = tmpdir / "system.md"
-        system_md.write_text("Test system prompt with ${KIMI_NOW} and ${CUSTOM_ARG}")
+        system_md.write_text("Test system prompt with ${TRAE_NOW} and ${CUSTOM_ARG}")
 
         yield system_md

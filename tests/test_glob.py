@@ -8,7 +8,7 @@ import pytest
 from kosong.tooling import ToolError, ToolOk
 
 from kaos.path import KaosPath
-from kimi_cli.tools.file.glob import MAX_MATCHES, Glob, Params
+from trae_cli.tools.file.glob import MAX_MATCHES, Glob, Params
 
 
 @pytest.fixture

@@ -8,7 +8,7 @@ import pytest
 from kosong.tooling import ToolError, ToolOk
 
 from kaos.path import KaosPath
-from kimi_cli.tools.file.replace import Edit, Params, StrReplaceFile
+from trae_cli.tools.file.replace import Edit, Params, StrReplaceFile
 
 
 @pytest.mark.asyncio

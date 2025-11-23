@@ -7,7 +7,7 @@ from inline_snapshot import snapshot
 
 
 def test_pyinstaller_datas():
-    from kimi_cli.utils.pyinstaller import datas
+    from trae_cli.utils.pyinstaller import datas
 
     project_root = Path(__file__).parent.parent
     datas = [
@@ -117,7 +117,7 @@ def test_pyinstaller_datas():
 
 
 def test_pyinstaller_hiddenimports():
-    from kimi_cli.utils.pyinstaller import hiddenimports
+    from trae_cli.utils.pyinstaller import hiddenimports
 
     assert sorted(hiddenimports) == snapshot(
         [

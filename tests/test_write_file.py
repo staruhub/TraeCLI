@@ -9,7 +9,7 @@ from kosong.tooling import ToolError, ToolOk
 from pydantic import ValidationError
 
 from kaos.path import KaosPath
-from kimi_cli.tools.file.write import Params, WriteFile
+from trae_cli.tools.file.write import Params, WriteFile
 
 
 @pytest.mark.asyncio

@@ -8,7 +8,7 @@ from inline_snapshot import snapshot
 from prompt_toolkit.completion import CompleteEvent
 from prompt_toolkit.document import Document
 
-from kimi_cli.ui.shell.prompt import LocalFileMentionCompleter
+from trae_cli.ui.shell.prompt import LocalFileMentionCompleter
 
 
 def _completion_texts(completer: LocalFileMentionCompleter, text: str) -> list[str]:

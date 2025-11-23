@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from kosong.message import ImageURLPart, Message, TextPart
 
-from kimi_cli.utils.message import message_extract_text, message_stringify
+from trae_cli.utils.message import message_extract_text, message_stringify
 
 
 def test_extract_text_from_string_content():

@@ -16,26 +16,26 @@ from pydantic import SecretStr
 from kaos import current_kaos
 from kaos.local import LocalKaos
 from kaos.path import KaosPath
-from kimi_cli.config import Config, MoonshotSearchConfig, get_default_config
-from kimi_cli.llm import LLM
-from kimi_cli.session import Session
-from kimi_cli.soul.agent import Agent, BuiltinSystemPromptArgs, LaborMarket, Runtime
-from kimi_cli.soul.approval import Approval
-from kimi_cli.soul.denwarenji import DenwaRenji
-from kimi_cli.soul.toolset import KimiToolset
-from kimi_cli.tools.dmail import SendDMail
-from kimi_cli.tools.file.glob import Glob
-from kimi_cli.tools.file.grep_local import Grep
-from kimi_cli.tools.file.read import ReadFile
-from kimi_cli.tools.file.replace import StrReplaceFile
-from kimi_cli.tools.file.write import WriteFile
-from kimi_cli.tools.multiagent.create import CreateSubagent
-from kimi_cli.tools.multiagent.task import Task
-from kimi_cli.tools.shell import Shell
-from kimi_cli.tools.think import Think
-from kimi_cli.tools.todo import SetTodoList
-from kimi_cli.tools.web.fetch import FetchURL
-from kimi_cli.tools.web.search import SearchWeb
+from trae_cli.config import Config, MoonshotSearchConfig, get_default_config
+from trae_cli.llm import LLM
+from trae_cli.session import Session
+from trae_cli.soul.agent import Agent, BuiltinSystemPromptArgs, LaborMarket, Runtime
+from trae_cli.soul.approval import Approval
+from trae_cli.soul.denwarenji import DenwaRenji
+from trae_cli.soul.toolset import KimiToolset
+from trae_cli.tools.dmail import SendDMail
+from trae_cli.tools.file.glob import Glob
+from trae_cli.tools.file.grep_local import Grep
+from trae_cli.tools.file.read import ReadFile
+from trae_cli.tools.file.replace import StrReplaceFile
+from trae_cli.tools.file.write import WriteFile
+from trae_cli.tools.multiagent.create import CreateSubagent
+from trae_cli.tools.multiagent.task import Task
+from trae_cli.tools.shell import Shell
+from trae_cli.tools.think import Think
+from trae_cli.tools.todo import SetTodoList
+from trae_cli.tools.web.fetch import FetchURL
+from trae_cli.tools.web.search import SearchWeb
 
 
 @pytest.fixture
@@ -81,10 +81,10 @@ def temp_share_dir() -> Generator[Path]:
 def builtin_args(temp_work_dir: KaosPath) -> BuiltinSystemPromptArgs:
     """Create builtin arguments with temporary work directory."""
     return BuiltinSystemPromptArgs(
-        KIMI_NOW="1970-01-01T00:00:00+00:00",
-        KIMI_WORK_DIR=temp_work_dir,
-        KIMI_WORK_DIR_LS="Test ls content",
-        KIMI_AGENTS_MD="Test agents content",
+        TRAE_NOW="1970-01-01T00:00:00+00:00",
+        TRAE_WORK_DIR=temp_work_dir,
+        TRAE_WORK_DIR_LS="Test ls content",
+        TRAE_AGENTS_MD="Test agents content",
     )
 
 
@@ -159,7 +159,7 @@ def tool_call_context(tool_name: str) -> Generator[None]:
     """Create a tool call context."""
     from kosong.message import ToolCall
 
-    from kimi_cli.soul.toolset import current_tool_call
+    from trae_cli.soul.toolset import current_tool_call
 
     token = current_tool_call.set(
         ToolCall(id="test", function=ToolCall.FunctionBody(name=tool_name, arguments=None))

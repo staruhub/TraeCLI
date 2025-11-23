@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from inline_snapshot import snapshot
 
-from kimi_cli.agentspec import DEFAULT_AGENT_FILE, load_agent_spec
-from kimi_cli.exception import AgentSpecError
+from trae_cli.agentspec import DEFAULT_AGENT_FILE, load_agent_spec
+from trae_cli.exception import AgentSpecError
 
 
 def test_load_default_agent_spec():

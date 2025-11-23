@@ -2,8 +2,8 @@ import pytest
 from inline_snapshot import snapshot
 from kosong.message import ImageURLPart, TextPart, ToolCall, ToolCallPart
 
-from kimi_cli.soul import StatusSnapshot
-from kimi_cli.wire.message import (
+from trae_cli.soul import StatusSnapshot
+from trae_cli.wire.message import (
     ApprovalRequest,
     CompactionBegin,
     CompactionEnd,
